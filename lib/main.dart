@@ -27,15 +27,13 @@ class _ResponsiveWorkshopPageState extends State<ResponsiveWorkshopPage> {
   int hoveredIndex = -1;
 
   void showActivatedSnackBar() {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        const SnackBar(
-          content: Text('Activated 🎉'),
-          duration: Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Activated 🎉'),
+        duration: Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -46,11 +44,11 @@ class _ResponsiveWorkshopPageState extends State<ResponsiveWorkshopPage> {
     int columns;
 
     if (width < 600) {
-      columns = 1; // mobile
+      columns = 1;
     } else if (width < 900) {
-      columns = 2; // tablet
+      columns = 2;
     } else {
-      columns = 4; // web
+      columns = 4;
     }
 
     return Scaffold(
@@ -91,14 +89,6 @@ class _ResponsiveWorkshopPageState extends State<ResponsiveWorkshopPage> {
                 decoration: BoxDecoration(
                   color: buttonColor,
                   borderRadius: BorderRadius.circular(12),
-
-                  boxShadow: [
-                    BoxShadow(
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
-                      color: Colors.black.withOpacity(0.15),
-                    ),
-                  ],
                 ),
 
                 alignment: Alignment.center,
@@ -108,7 +98,6 @@ class _ResponsiveWorkshopPageState extends State<ResponsiveWorkshopPage> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
